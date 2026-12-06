@@ -1,4 +1,190 @@
+
+
 :root {
+  --paper: #e9dfc4;
+  --paper-dark: #cdbb90;
+  --tint: #d6c8a0;
+  --ink: #2a2419;
+  --desk: #3b3426;
+  --edge: #8a7650;
+  /* Soft tint so the photos sit on the aged paper. Set to "none" for original colours. */
+  --photo-filter: sepia(0.4) contrast(0.95);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+
+body {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 12pt;
+  line-height: 1.15;
+  color: var(--ink);
+  background: var(--desk);
+}
+
+/* ---------- Deck: slides scroll left to right ---------- */
+.deck {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.slides {
+  flex: 1;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow-y: auto;
+  padding: 20px 14px;
+}
+
+.slide:focus-visible,
+.nav a:focus-visible,
+.nav button:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+
+/* ---------- The worn newspaper sheet ---------- */
+.sheet {
+  position: relative;
+  max-width: 8.5in;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 0.8in 0.9in 0.6in;
+  background:
+    radial-gradient(ellipse at 12% 6%, rgba(150, 105, 45, 0.25), transparent 42%),
+    radial-gradient(ellipse at 88% 94%, rgba(120, 80, 35, 0.3), transparent 46%),
+    radial-gradient(circle at 72% 32%, rgba(160, 120, 60, 0.12), transparent 26%),
+    linear-gradient(90deg, transparent 49.7%, rgba(60, 45, 20, 0.16) 50%, transparent 50.5%),
+    linear-gradient(0deg, transparent 33%, rgba(60, 45, 20, 0.09) 33.2%, transparent 33.7%),
+    repeating-linear-gradient(0deg, rgba(80, 60, 30, 0.035) 0 1px, transparent 1px 3px),
+    var(--paper);
+  box-shadow: inset 0 0 70px rgba(90, 60, 20, 0.5), 0 0 0 1px var(--edge), 0 8px 26px rgba(0, 0, 0, 0.55);
+}
+
+.sheet::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 3px double rgba(42, 36, 25, 0.55);
+  pointer-events: none;
+}
+
+/* ---------- Text (matches the Word styles) ---------- */
+p { margin: 0 0 6pt; }
+
+h1 {
+  font-size: 15pt;
+  font-weight: bold;
+  margin: 24pt 0 6pt;
+  padding: 3pt 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.sheet > h1:first-child { margin-top: 0; }
+
+h2 { font-size: 12pt; font-weight: bold; margin: 10pt 0 0; }
+
+.cover { text-align: center; }
+.c1 { font-size: 14pt; font-weight: bold; margin-bottom: 4pt; }
+.c2 { font-size: 12pt; font-weight: bold; margin-bottom: 22pt; }
+.c3 { font-size: 22pt; font-weight: bold; margin-bottom: 4pt; }
+.c4 { font-size: 14pt; font-style: italic; margin-bottom: 18pt; }
+.c5 { margin-bottom: 14pt; }
+
+.byline {
+  margin: 0 auto 16pt;
+  padding: 6pt 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.pitch-title { font-size: 13pt; font-weight: bold; margin: 8pt 0 20pt; text-align: center; }
+.central { text-align: center; margin-top: 18pt; }
+.central .q { font-weight: bold; margin-bottom: 3pt; }
+.central .a { font-style: italic; margin-bottom: 0; }
+
+/* ---------- Evidence table ---------- */
+.evidence { width: 100%; border-collapse: collapse; font-size: 10.5pt; margin: 6pt 0; }
+.evidence th, .evidence td { border: 1px solid var(--ink); padding: 4pt 6pt; text-align: left; vertical-align: top; }
+.evidence th { background: var(--tint); font-weight: bold; }
+
+/* ---------- Photos ---------- */
+figure { margin: 8pt 0 6pt; }
+figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  padding: 4px;
+  background: #efe6cf;
+  border: 1px solid var(--ink);
+  filter: var(--photo-filter);
+}
+figure.portrait img { max-height: 70vh; width: auto; }
+figcaption { margin-top: 6pt; }
+
+/* ---------- References ---------- */
+.ref { padding-left: 0.5in; text-indent: -0.5in; margin-bottom: 7pt; overflow-wrap: anywhere; }
+.ref a { color: inherit; }
+
+/* ---------- Page folio ---------- */
+.folio {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28pt;
+  padding-top: 6pt;
+  border-top: 1px solid var(--ink);
+  font-size: 10pt;
+}
+
+/* ---------- Bottom bar ---------- */
+.nav {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #2a241a;
+  border-top: 2px solid var(--edge);
+}
+
+.nav a, .nav button {
+  font-family: inherit;
+  font-size: 11pt;
+  line-height: 1;
+  color: var(--paper);
+  background: none;
+  border: 1px solid var(--edge);
+  padding: 6px 10px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.nav a[aria-current="true"] { background: var(--paper); color: #2a241a; }
+
+@media (max-width: 640px) {
+  .slide { padding: 12px 8px; }
+  .sheet { padding: 0.5in 0.35in 0.4in; }
+  .sheet::before { inset: 8px; }
+  .c3 { font-size: 19pt; }
+  .nav .lbl { display: none; }
+  .ref { padding-left: 0.35in; text-indent: -0.35in; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slides { scroll-behavior: auto; }
+}:root {
   --W: 80;   /* page width in em (landscape screens) */
   --H: 45;   /* page height in em */
   --paper: #e9dfc4;
